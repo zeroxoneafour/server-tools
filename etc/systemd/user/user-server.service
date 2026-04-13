@@ -1,0 +1,11 @@
+[Unit]
+Description=User server (depends on user)
+After=network.target
+
+[Service]
+Type=forking
+ExecStart=bash -c "tmux -S ~/server.sock new -d ~/start_server.sh"
+ExecStop=bash -c "tmux -S ~/server.sock $(cat ~/stop_server.txt); rm ~/server.sock"
+
+[Install]
+WantedBy=default.target
